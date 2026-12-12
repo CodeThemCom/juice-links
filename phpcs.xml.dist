@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <ruleset name="JuiceLinks">
-	<description>WordPress Coding Standards and PHP 8.3 compatibility for JuiceLinks.</description>
+	<description>WordPress Coding Standards and PHP 8.1 compatibility for JuiceLinks.</description>
 
 	<file>.</file>
 	<exclude-pattern>/vendor/*</exclude-pattern>
@@ -9,7 +9,7 @@
 	<arg name="extensions" value="php"/>
 	<arg value="sp"/>
 
-	<config name="testVersion" value="8.3-"/>
+	<config name="testVersion" value="8.1-"/>
 	<config name="minimum_wp_version" value="6.5"/>
 
 	<rule ref="WordPress">

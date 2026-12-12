@@ -3,7 +3,7 @@ Contributors: codethem
 Tags: internal links, seo, auto links, interlinking, keywords
 Requires at least: 6.5
 Tested up to: 7.1
-Requires PHP: 8.3
+Requires PHP: 8.1
 Stable tag: 3.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -27,7 +27,7 @@ Links are added when content is displayed. Your saved content is never modified,
 * Optional `rel="nofollow"` and open-in-new-window (with `noopener`) for external links.
 * Case-sensitive or case-insensitive matching, with full Unicode support.
 * Fast: link targets are cached and refreshed automatically when content changes.
-* Translation ready, multisite compatible, and built for PHP 8.3+.
+* Translation ready, multisite compatible, and built for PHP 8.1+.
 
 JuiceLinks is developed and maintained by [CodeThem](https://codethem.com/).
 
@@ -66,7 +66,7 @@ Yes. Page caches store the linked output like any other content.
 
 = 3.0.0 =
 * Rebranded as JuiceLinks by CodeThem.
-* Requires PHP 8.3+ and WordPress 6.5+. Tested up to WordPress 7.1.
+* Requires PHP 8.1+ and WordPress 6.5+. Tested up to WordPress 7.1.
 * Rewritten with namespaced classes, strict types and the Settings API.
 * Fixed: fatal errors on PHP 8 (removed string offset syntax and the PHP 4 constructor).
 * Security: all settings are sanitized on save and escaped on output. The settings screen now uses the `manage_options` capability and core nonces.
@@ -96,7 +96,7 @@ Yes. Page caches store the linked output like any other content.
 == Upgrade Notice ==
 
 = 3.0.0 =
-Major rewrite for PHP 8.3+ and WordPress 6.5+, with security and caching fixes. Settings from SEO Internal Links are imported automatically.
+Major rewrite for PHP 8.1+ and WordPress 6.5+, with security and caching fixes. Settings from SEO Internal Links are imported automatically.
 
 == Credits ==
 

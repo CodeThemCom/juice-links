@@ -5,7 +5,7 @@
  * Description:       Spread link juice across your site automatically: JuiceLinks turns keywords into internal links to your posts, pages, categories and tags, with custom keyword lists, link limits, nofollow and new-window controls.
  * Version:           3.0.0
  * Requires at least: 6.5
- * Requires PHP:      8.3
+ * Requires PHP:      8.1
  * Author:            CodeThem
  * Author URI:        https://codethem.com/
  * License:           GPL-2.0-or-later

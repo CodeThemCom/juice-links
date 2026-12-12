@@ -13,7 +13,7 @@ is displayed, so your saved content is never changed.
 2. In WordPress go to **Plugins → Add New → Upload Plugin**, choose the zip and click **Install Now**.
 3. Activate **JuiceLinks** and open **Settings → JuiceLinks**.
 
-Requires WordPress 6.5+ and PHP 8.3+.
+Requires WordPress 6.5+ and PHP 8.1+.
 
 The release zip installs into `wp-content/plugins/juicelinks/`. Use it when you can, so later
 updates replace the same folder. The "Download ZIP" button names the folder `juice-links-main/`.
