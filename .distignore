@@ -1,0 +1,9 @@
+/.git
+/vendor
+/tests
+/composer.json
+/composer.lock
+/phpcs.xml.dist
+/phpunit.xml.dist
+/.distignore
+/.phpunit.cache

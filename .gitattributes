@@ -1,0 +1,14 @@
+# Files below are left out of GitHub "Download ZIP", release zips and
+# `git archive`, so the zip only contains what WordPress needs.
+/.github          export-ignore
+/tests            export-ignore
+/composer.json    export-ignore
+/composer.lock    export-ignore
+/phpcs.xml.dist   export-ignore
+/phpunit.xml.dist export-ignore
+/.distignore      export-ignore
+/.gitattributes   export-ignore
+/.gitignore       export-ignore
+/README.md        export-ignore
+
+* text=auto eol=lf
