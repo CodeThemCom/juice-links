@@ -1,10 +1,17 @@
 name: Release
 
-# Push a tag like v3.0.0 to publish a GitHub release with an
-# installable juicelinks.zip (folder name "juicelinks/").
+# Push a tag like v3.0.0 to publish a GitHub release with an installable
+# juicelinks.zip (folder name "juicelinks/") and notes built from readme.txt.
+# Run it by hand (Actions → Release → Run workflow) to rebuild an existing
+# release's notes and zip.
 on:
   push:
     tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag to (re)build, e.g. v3.0.0'
+        required: true
 
 permissions:
   contents: write
@@ -12,11 +19,30 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
     steps:
+      # Scripts come from the default branch; zip and readme from the tag,
+      # so older tags can be rebuilt with the current tooling.
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+
       - name: Build zip
-        run: git archive --format=zip --prefix=juicelinks/ -o juicelinks.zip HEAD
+        run: git archive --format=zip --prefix=juicelinks/ -o juicelinks.zip "$TAG"
+
+      - name: Build release notes
+        run: |
+          git show "$TAG:readme.txt" > "$RUNNER_TEMP/readme.txt"
+          bash .github/release-notes.sh "$RUNNER_TEMP/readme.txt" "${TAG#v}" > notes.md
+
       - name: Publish release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" juicelinks.zip --title "JuiceLinks ${GITHUB_REF_NAME#v}" --generate-notes
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --title "JuiceLinks ${TAG#v}" --notes-file notes.md
+            gh release upload "$TAG" juicelinks.zip --clobber
+          else
+            gh release create "$TAG" juicelinks.zip --title "JuiceLinks ${TAG#v}" --notes-file notes.md --verify-tag
+          fi
